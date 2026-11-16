@@ -22,6 +22,7 @@ A web-based tool for Islamic prayer times. It uses a manuscript-inspired emerald
 - **Reliability:** Uses `AbortController` and request counters to prevent out-of-order API responses.
 
 ## File Structure
+```
 prayer-times/
 ├── index.html
 ├── favicon.svg
@@ -36,6 +37,7 @@ prayer-times/
 │ └── lint.yml
 ├── LICENSE
 └── README.md
+```
 
 ## APIs Used
 
