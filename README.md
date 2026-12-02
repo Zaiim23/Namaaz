@@ -1,8 +1,8 @@
-# Prayer Times
+# Namaaz
 
-[![Lint](https://github.com/Zaiim23/prayer-times/actions/workflows/lint.yml/badge.svg)](https://github.com/Zaiim23/prayer-times/actions/workflows/lint.yml)
+[![Lint](https://github.com/Zaiim23/namaaz/actions/workflows/lint.yml/badge.svg)](https://github.com/Zaiim23/namaaz/actions/workflows/lint.yml)
 
-**[Live Demo](https://zaiim23.github.io/prayer-times/)**
+**[Live Demo](https://zaiim23.github.io/namaaz/)**
 
 A web-based tool for Islamic prayer times. It uses a manuscript-inspired emerald, gold, and sand color scheme, displays the Hijri date, and keeps the countdown synced to the selected city's timezone. Built entirely with vanilla HTML, CSS, and JavaScript. No frameworks, no build step.
 
@@ -23,7 +23,7 @@ A web-based tool for Islamic prayer times. It uses a manuscript-inspired emerald
 
 ## File Structure
 ```
-prayer-times/
+namaaz/
 ├── index.html
 ├── favicon.svg
 ├── css/
