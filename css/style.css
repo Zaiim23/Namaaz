@@ -152,6 +152,12 @@ body {
     height: 27px;
 }
 
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
 .brand-title {
     display: block;
     font-family: var(--font-display);
@@ -163,11 +169,13 @@ body {
 
 .brand-subtitle {
     display: block;
-    margin-top: 3px;
+    margin-top: 2px;
     color: var(--gold-text);
     font-family: var(--font-arabic);
     font-size: 1.02rem;
     line-height: 1.2;
+    letter-spacing: 0 !important;
+    text-align: left;
 }
 
 .masthead-tools {

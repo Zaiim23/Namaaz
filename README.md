@@ -22,19 +22,20 @@ A web-based tool for Islamic prayer times. It uses a manuscript-inspired emerald
 - **Reliability:** Uses `AbortController` and request counters to prevent out-of-order API responses.
 
 ## File Structure
+
 ```
 namaaz/
 ├── index.html
 ├── favicon.svg
 ├── css/
-│ └── style.css
+│   └── style.css
 ├── js/
-│ ├── api.js (API calls and Google Maps URL builder)
-│ ├── ui.js (DOM rendering and timezone logic)
-│ └── app.js (State, events, and autocomplete)
+│   ├── api.js   (API calls and Google Maps URL builder)
+│   ├── ui.js    (DOM rendering and timezone logic)
+│   └── app.js   (State, events, and autocomplete)
 ├── .github/
-│ └── workflows/
-│ └── lint.yml
+│   └── workflows/
+│       └── lint.yml
 ├── LICENSE
 └── README.md
 ```
