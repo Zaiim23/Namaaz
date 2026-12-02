@@ -489,6 +489,15 @@ body {
     color: var(--gold);
 }
 
+.location-coords {
+    margin-top: 4px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+}
+
 .hijri-block {
     margin-top: 19px;
 }

@@ -8,6 +8,7 @@ const methodSelect = document.getElementById('method-select');
 const madhabSelect = document.getElementById('madhab-select');
 
 const locationNameEl = document.getElementById('location-name');
+const locationCoordsEl = document.getElementById('location-coords');
 const gregorianDateEl = document.getElementById('gregorian-date');
 const hijriDateEl = document.getElementById('hijri-date');
 const hijriArabicEl = document.getElementById('hijri-date-arabic');
@@ -173,6 +174,10 @@ function arabicHijriLabel(hijri) {
 function renderPrayerData() {
     locationNameEl.textContent = state.country ? `${state.city}, ${state.country}` : state.city;
 
+    const lat = typeof state.lat === 'number' ? state.lat : state.coordLat;
+    const lng = typeof state.lng === 'number' ? state.lng : state.coordLng;
+    locationCoordsEl.textContent = formatCoords(lat, lng);
+
     if (state.dateInfo) {
         const { gregorian, hijri } = state.dateInfo;
         gregorianDateEl.textContent = fullGregorianLabel(gregorian);
@@ -185,12 +190,37 @@ function renderPrayerData() {
     updateClockAndCountdown();
 }
 
-function updateMosqueLink() {
-    mosqueLinkEl.href = mosqueSearchUrl(state.city, state.country);
+function formatCoords(lat, lng) {
+    if (typeof lat !== 'number' || typeof lng !== 'number' || !isFinite(lat) || !isFinite(lng)) return '';
 
-    const label = state.city ? `Find Mosques near ${state.city}` : 'Find Mosques';
+    const ns = lat >= 0 ? 'N' : 'S';
+    const ew = lng >= 0 ? 'E' : 'W';
+
+    return `${Math.abs(lat).toFixed(4)}° ${ns}, ${Math.abs(lng).toFixed(4)}° ${ew}`;
+}
+
+function updateMosqueLink() {
+    const city = (state.city || '').trim();
+    const hasCity = city && !isCoordName(city);
+    const lat = typeof state.lat === 'number' ? state.lat : state.coordLat;
+    const lng = typeof state.lng === 'number' ? state.lng : state.coordLng;
+
+    let href = 'https://www.google.com/maps/search/mosques';
+    if (hasCity) {
+        href = mosqueSearchUrl(city, state.country);
+    } else if (typeof lat === 'number' && typeof lng === 'number') {
+        href = `https://www.google.com/maps/search/mosques+in+${lat},${lng}`;
+    }
+
+    mosqueLinkEl.href = href;
+
+    const label = `Find Mosques near ${hasCity ? city : 'you'}`;
     mosqueLinkLabelEl.textContent = label;
     mosqueLinkEl.setAttribute('aria-label', `${label} - opens Google Maps in a new tab`);
+}
+
+function isCoordName(str) {
+    return /^Lat:/i.test(str);
 }
 
 function renderPrayerTimeline() {

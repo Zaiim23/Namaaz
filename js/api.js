@@ -1,5 +1,4 @@
 const API_BASE_ALADHAN = 'https://api.aladhan.com/v1';
-const API_NOMINATIM = 'https://nominatim.openstreetmap.org/reverse';
 const API_OPEN_METEO_GEO = 'https://geocoding-api.open-meteo.com/v1/search';
 
 async function fetchCitySuggestions(query, signal) {
@@ -106,24 +105,23 @@ function dateInZone(timeZone, date = new Date()) {
 }
 
 async function reverseGeocode(lat, lng) {
+    const fallback = `Lat: ${lat.toFixed(2)}, Lon: ${lng.toFixed(2)}`;
+
     try {
-        const url = `${API_NOMINATIM}?format=json&lat=${lat}&lon=${lng}&zoom=10`;
-        const response = await fetch(url, {
-            headers: {
-                'User-Agent': 'PrayerTimesWebApp/1.0'
-            }
-        });
-        if (!response.ok) {
-            throw new Error('Reverse geocoding failed');
-        }
+        const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Reverse geocoding failed');
+
         const data = await response.json();
-        const address = data.address || {};
-        const city = address.city || address.town || address.village || address.suburb || address.county || 'Unknown Location';
-        const country = address.country || '';
-        return { city, country, displayName: data.display_name || `${city}, ${country}` };
+        const city = data.city || data.locality || data.principalSubdivision;
+        if (!city) throw new Error('No city in response');
+
+        const country = data.countryName || data.countryCode || '';
+        const displayName = `${city}${country ? `, ${country}` : ''}`;
+
+        return { city, country, displayName };
     } catch (error) {
-        console.error('Error in reverseGeocode:', error);
-        return { city: 'Current Location', country: '', displayName: `${lat.toFixed(2)}, ${lng.toFixed(2)}` };
+        return { city: fallback, country: '', displayName: fallback };
     }
 }
 

@@ -17,7 +17,7 @@ A web-based tool for Islamic prayer times. It uses a manuscript-inspired emerald
 - **Schedule:** Lists Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha. Highlights the current prayer.
 - **Search:** Debounced city autocomplete using the Open-Meteo Geocoding API.
 - **Mosque Search:** Opens a Google Maps search for mosques around the selected city.
-- **Location:** Supports browser geolocation with reverse geocoding via Nominatim.
+- **Location:** Supports browser geolocation with reverse geocoding via BigDataCloud, showing exact coordinates.
 - **Themes:** Includes both dark (emerald) and light (sand) modes.
 - **Reliability:** Uses `AbortController` and request counters to prevent out-of-order API responses.
 
@@ -43,7 +43,7 @@ namaaz/
 
 - [AlAdhan Prayer Times](https://aladhan.com/prayer-times-api)
 - [Open-Meteo Geocoding](https://open-meteo.com/en/docs/geocoding-api)
-- [Nominatim](https://nominatim.openstreetmap.org/)
+- [BigDataCloud](https://www.bigdatacloud.com/)
 - Google Maps (for mosque links)
 
 ## Note

@@ -38,6 +38,8 @@ const state = {
     theme: localStorage.getItem('prayer_theme') || 'dark',
     timeFormat: localStorage.getItem('prayer_time_format') === '12h' ? '12h' : '24h',
     timezone: null,
+    coordLat: null,
+    coordLng: null,
     timings: null,
     dateInfo: null,
     activeKey: null
@@ -326,6 +328,8 @@ async function loadPrayerData() {
         state.timings = data.timings;
         state.dateInfo = data.date;
         state.timezone = data.meta && data.meta.timezone ? data.meta.timezone : null;
+        state.coordLat = data.meta && typeof data.meta.latitude === 'number' ? data.meta.latitude : null;
+        state.coordLng = data.meta && typeof data.meta.longitude === 'number' ? data.meta.longitude : null;
 
         renderPrayerData();
         updateMosqueLink();
