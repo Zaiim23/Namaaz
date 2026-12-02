@@ -190,7 +190,7 @@ function updateMosqueLink() {
 
     const label = state.city ? `Find Mosques near ${state.city}` : 'Find Mosques';
     mosqueLinkLabelEl.textContent = label;
-    mosqueLinkEl.setAttribute('aria-label', `${label} — opens Google Maps in a new tab`);
+    mosqueLinkEl.setAttribute('aria-label', `${label} - opens Google Maps in a new tab`);
 }
 
 function renderPrayerTimeline() {
